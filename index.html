@@ -1,0 +1,156 @@
+---
+layout: default
+title: WaitSensor 排隊提醒（非官方）
+description: 監看網頁遊戲的排隊名次，快輪到你時用桌面通知和 Discord 提醒你。只讀取畫面，不自動操作。
+---
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Chrome 擴充功能 · 非官方</span>
+      <h1>WaitSensor<small>排隊提醒</small></h1>
+      <p class="lead">排隊排到一半去做別的事？WaitSensor 幫你盯著畫面上的名次，快輪到你時用<strong>桌面通知</strong>和 <strong>Discord</strong> 叫你回來，不會排到了卻因為閒置太久被踢回去重排。</p>
+      <div class="actions">
+        <a class="px-btn" href="#features">看看能做什麼</a>
+        <a class="px-btn ghost" href="{{ '/privacy/' | relative_url }}">隱私權政策</a>
+      </div>
+      <p class="note">準備上架 Chrome 線上應用程式商店，上架後會把安裝連結放在這裡。</p>
+    </div>
+
+    <div class="queue px-box" id="queue" aria-label="排隊提醒示意畫面">
+      <div class="queue-head pixel">
+        <span>入場排隊</span>
+        <span class="live">監控中</span>
+      </div>
+      <div class="queue-rank pixel">第<b id="rank">5</b>位</div>
+      <div class="queue-eta" id="eta">預估還要 約 3 分鐘</div>
+      <div class="queue-bar" id="bar" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="queue-toast" role="status">
+        <img src="{{ '/assets/hourglass.svg' | relative_url }}" alt="">
+        <div>
+          <strong id="toast-title">WaitSensor</strong>
+          <span id="toast-body">目前排到第 5 位</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2 class="section-title">能做什麼</h2>
+    <p class="section-sub">裝好之後在遊戲網站按一下「啟用」，剩下的交給它。</p>
+    <div class="features">
+      <div class="card px-box">
+        <span class="num">01</span>
+        <h3>名次一變就知道</h3>
+        <p>自動找到畫面上「第 N 位」的文字，工具列圖示也會顯示名次，還會依照前進的速度推算大約要等多久。</p>
+      </div>
+      <div class="card px-box">
+        <span class="num">02</span>
+        <h3>快輪到你時提醒</h3>
+        <p>排到你設定的名次（預設 20、10、5、3），或預估剩不到幾分鐘時，用桌面通知和 Discord 提醒你。</p>
+      </div>
+      <div class="card px-box">
+        <span class="num">03</span>
+        <h3>輪到了會一直叫</h3>
+        <p>排到時 @ 你，並在閒置時限內重複提醒，直到你回到遊戲頁面點一下。跳出閒置對話框時會緊急提醒。</p>
+      </div>
+      <div class="card px-box">
+        <span class="num">04</span>
+        <h3>維護與卡住</h3>
+        <p>遊戲維護、維護結束，或畫面卡在模糊的等待畫面時通知你，還會告訴你是大家都卡住還是只有你。</p>
+      </div>
+      <div class="card px-box">
+        <span class="num">05</span>
+        <h3>在 Discord 查名次</h3>
+        <p>用 Discord 登入後，在 Discord 輸入 <code>/排隊</code> 就能查自己的名次，回覆只有你看得到。</p>
+      </div>
+      <div class="card px-box">
+        <span class="num">06</span>
+        <h3>只讀畫面</h3>
+        <p>不自動點擊、不模擬操作，也不會另外送任何請求給遊戲伺服器。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="section-title">怎麼用</h2>
+    <p class="section-sub">三個步驟，之後每次排隊都會自動開始監控。</p>
+    <ol class="steps">
+      <li class="px-box">
+        <h3>設定 Discord</h3>
+        <p>選填，但很建議。在 Discord 頻道建立 Webhook，把網址貼到設定頁，手機也收得到提醒。</p>
+      </li>
+      <li class="px-box">
+        <h3>啟用遊戲網站</h3>
+        <p>打開遊戲頁面，點工具列上的 WaitSensor 圖示，按「在這個網站啟用」。</p>
+      </li>
+      <li class="px-box">
+        <h3>開始排隊</h3>
+        <p>圖示上出現名次就代表在監控了。去做別的事吧，快輪到你時會叫你。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="promise px-box">
+      <img src="{{ '/assets/hourglass.svg' | relative_url }}" alt="" width="72" height="72">
+      <div>
+        <h2>不追蹤、不收集</h2>
+        <p>沒有任何分析或追蹤工具。不登入時排隊狀態不會離開你的電腦；用 Discord 登入時送出哪些資料、怎麼刪除，都寫在<a href="{{ '/privacy/' | relative_url }}">隱私權政策</a>裡。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 示意動畫：名次從 12 倒數到輪到你，然後重來。
+  (function () {
+    var box = document.getElementById('queue');
+    var rankEl = document.getElementById('rank');
+    var etaEl = document.getElementById('eta');
+    var title = document.getElementById('toast-title');
+    var body = document.getElementById('toast-body');
+    var cells = document.getElementById('bar').children;
+    var START = 12;
+
+    function show(rank) {
+      var done = rank === 0;
+      box.classList.toggle('done', done);
+      rankEl.textContent = done ? '★' : rank;
+      for (var i = 0; i < cells.length; i++) {
+        cells[i].classList.toggle('on', i < START - rank);
+      }
+      if (done) {
+        etaEl.textContent = '順利排到了！';
+        title.textContent = '輪到你了！';
+        body.textContent = '快回到遊戲畫面點一下，別被閒置踢出去';
+      } else if (rank <= 3) {
+        etaEl.textContent = '預估還要 不到 1 分鐘';
+        title.textContent = '快輪到你了';
+        body.textContent = '目前排到第 ' + rank + ' 位';
+      } else {
+        etaEl.textContent = '預估還要 約 ' + Math.ceil(rank * 0.6) + ' 分鐘';
+        title.textContent = 'WaitSensor';
+        body.textContent = '目前排到第 ' + rank + ' 位';
+      }
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      show(5);
+      return;
+    }
+    var rank = START;
+    show(rank);
+    setInterval(function () {
+      rank = rank === 0 ? START : rank - 1;
+      show(rank);
+    }, 1100);
+  })();
+</script>

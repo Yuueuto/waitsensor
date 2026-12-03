@@ -1,4 +1,6 @@
 ---
+layout: page
+kicker: 隱私權政策
 title: 隱私權政策 — WaitSensor 排隊提醒
 permalink: /privacy/
 ---
