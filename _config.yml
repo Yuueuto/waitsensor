@@ -1,0 +1,5 @@
+# 公開網站 https://yuueuto.github.io/waitsensor/ 的設定。
+# 這個資料夾由 tools/publish-privacy.mjs 發佈到公開 repo Yuueuto/waitsensor。
+title: WaitSensor 排隊提醒（非官方）
+description: 監看網頁遊戲排隊名次的 Chrome 擴充功能
+lang: zh-TW
