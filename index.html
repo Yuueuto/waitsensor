@@ -10,10 +10,10 @@ description: 監看網頁遊戲的排隊名次，快輪到你時用桌面通知�
       <h1>WaitSensor<small>排隊提醒</small></h1>
       <p class="lead">排隊排到一半去做別的事？WaitSensor 幫你盯著畫面上的名次，快輪到你時用<strong>桌面通知</strong>和 <strong>Discord</strong> 叫你回來，不會排到了卻因為閒置太久被踢回去重排。</p>
       <div class="actions">
-        <a class="px-btn" href="#features">看看能做什麼</a>
-        <a class="px-btn ghost" href="{{ '/privacy/' | relative_url }}">隱私權政策</a>
+        <a class="px-btn" href="https://chromewebstore.google.com/detail/enlllohppfheaibeeedjkcbmjbpheeaj">加到 Chrome</a>
+        <a class="px-btn ghost" href="#features">看看能做什麼</a>
       </div>
-      <p class="note">準備上架 Chrome 線上應用程式商店，上架後會把安裝連結放在這裡。</p>
+      <p class="note">免費・在 Chrome 線上應用程式商店安裝・不用登入也能使用</p>
     </div>
 
     <div class="queue px-box" id="queue" aria-label="排隊提醒示意畫面">
@@ -50,12 +50,12 @@ description: 監看網頁遊戲的排隊名次，快輪到你時用桌面通知�
       <div class="card px-box">
         <span class="num">02</span>
         <h3>快輪到你時提醒</h3>
-        <p>排到你設定的名次（預設 20、10、5、3），或預估剩不到幾分鐘時，用桌面通知和 Discord 提醒你。</p>
+        <p>選一種通知模式就好：少打擾、標準、密集提醒。也可以自己挑排到第幾位、預估剩幾分鐘時提醒，桌面通知和 Discord 都收得到。</p>
       </div>
       <div class="card px-box">
         <span class="num">03</span>
         <h3>輪到了會一直叫</h3>
-        <p>排到時 @ 你，並在閒置時限內重複提醒，直到你回到遊戲頁面點一下。跳出閒置對話框時會緊急提醒。</p>
+        <p>出現「順利排到」就告訴你輪到了；前幾名時排隊資訊突然消失，會提醒你「可能輪到了」。在閒置時限內重複提醒，回到遊戲點一下就停。</p>
       </div>
       <div class="card px-box">
         <span class="num">04</span>
@@ -129,12 +129,12 @@ description: 監看網頁遊戲的排隊名次，快輪到你時用桌面通知�
       }
       if (done) {
         etaEl.textContent = '順利排到了！';
-        title.textContent = '輪到你了！';
-        body.textContent = '快回到遊戲畫面點一下，別被閒置踢出去';
+        title.textContent = '快回到遊戲！';
+        body.textContent = '🔔 順利排到了，請盡快回到遊戲。';
       } else if (rank <= 3) {
         etaEl.textContent = '預估還要 不到 1 分鐘';
         title.textContent = '快輪到你了';
-        body.textContent = '目前排到第 ' + rank + ' 位';
+        body.textContent = '⏳ 入場排隊目前排到第 ' + rank + ' 位';
       } else {
         etaEl.textContent = '預估還要 約 ' + Math.ceil(rank * 0.6) + ' 分鐘';
         title.textContent = 'WaitSensor';
